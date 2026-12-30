@@ -1,69 +1,31 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
-import IconRss from "@/assets/icons/IconRss.svg";
-import Quiddle from "@/components/Quiddle.astro";
-import { useTranslations } from "@/i18n/utils";
-
-const t = useTranslations("fr");
+import HomeProfile from "@/components/HomeProfile.astro";
 ---
 
 <Layout description="Mathématiques et vie">
   <Header />
-  <main id="main-content" data-layout="index" class="app-layout">
-    <section id="hero" class:list={["pt-8 pb-6", "border-b border-border"]}>
-      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
-        Bockman Cheung
-      </h1>
-      <a
-        target="_blank"
-        href="/rss.xml"
-        class="inline-block"
-        aria-label={t("home.rss.aria")}
-        title={t("home.rss.title")}
-      >
-        <IconRss
-          width={20}
-          height={20}
-          class="scale-125 stroke-accent stroke-3 rtl:-rotate-90"
-        />
-        <span class="sr-only">{t("home.rss.title")}</span>
-      </a>
-
-      <p class="mb-6">{t("home.subtitle")}</p>
-
-      <div
-        class="mb-6 rounded border border-border bg-muted/50 p-4 text-sm italic"
-      >
-        Remarque : cette version française a été générée par Claude (IA) et
-        n'a pas encore été relue par l'auteur. Des erreurs de traduction sont
-        possibles — la <a
-          href="/"
-          class="not-italic underline decoration-dashed underline-offset-4 hover:text-accent"
-          >version anglaise</a
-        > reste la référence.
-      </div>
-
-      <p class="mb-6">
-        J’ai obtenu mon diplôme de mathématiques à l’UCLA en décembre 2026.
-        Je souhaite devenir mathématicien appliqué et chercheur en calcul
-        scientifique. Mon objectif est de conjuguer les formes avancées
-        d’intelligence, les connaissances scientifiques et la collaboration
-        humaine pour résoudre des problèmes environnementaux et améliorer
-        le bien-être humain.
-      </p>
-
-      <p class="mb-6">Mon adresse e-mail est bm[nom de famille]@ucla.edu.</p>
-
-      <p class="mb-6">
-        <img
-          src="https://hits.sh/bockmancheung.github.io.svg?style=flat-square&label=visiteurs&color=006cac"
-          alt={t("home.visitors.alt")}
-          height="20"
-        />
-      </p>
-    </section>
-
-    <Quiddle />
-  </main>
+  <HomeProfile>
+    <p>J’ai obtenu mon diplôme de mathématiques à l’UCLA en décembre 2026.</p>
+    <p>
+      Je souhaite devenir mathématicien appliqué et chercheur en calcul
+      scientifique. Mon objectif est de conjuguer les formes avancées
+      d’intelligence, les connaissances scientifiques et la collaboration
+      humaine pour résoudre des problèmes environnementaux et améliorer le
+      bien-être humain.
+    </p>
+    <div
+      slot="note"
+      class="mt-6 rounded border border-border bg-muted/50 p-4 text-sm italic"
+    >
+      Remarque : cette version française a été générée par Claude (IA) et n'a
+      pas encore été relue par l'auteur. Des erreurs de traduction sont
+      possibles — la <a
+        href="/"
+        class="not-italic underline decoration-dashed underline-offset-4 hover:text-accent"
+        >version anglaise</a
+      > reste la référence.
+    </div>
+  </HomeProfile>
 </Layout>

@@ -1,58 +1,18 @@
 ---
-import { getCollection } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
-import IconRss from "@/assets/icons/IconRss.svg";
-import Quiddle from "@/components/Quiddle.astro";
-import getSortedPosts from "@/utils/getSortedPosts";
-
-const posts = await getCollection("blog");
-const sortedPosts = getSortedPosts(posts);
+import HomeProfile from "@/components/HomeProfile.astro";
 ---
 
 <Layout>
   <Header />
-  <main id="main-content" data-layout="index" class="app-layout">
-    <section id="hero" class:list={["pt-8 pb-6", "border-b border-border"]}>
-      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
-        Bockman Cheung
-      </h1>
-      <a
-        target="_blank"
-        href="/rss.xml"
-        class="inline-block"
-        aria-label="rss feed"
-        title="RSS Feed"
-      >
-        <IconRss
-          width={20}
-          height={20}
-          class="scale-125 stroke-accent stroke-3 rtl:-rotate-90"
-        />
-        <span class="sr-only">RSS Feed</span>
-      </a>
-
-      <p class="mb-6">My Academic Homepage</p>
-
-      <p class="mb-6">
-        I studied mathematics at UCLA and graduated in December 2026.
-        My goal is to become an applied mathematician and computational
-        scientist. I want to bring together advanced intelligence, scientific
-        knowledge, and human collaboration to solve environmental problems
-        and improve human welfare.
-      </p>
-
-      <p class="mb-6">My email address is bm[last name]@ucla.edu.</p>
-
-      <p class="mb-6">
-        <img
-          src="https://hits.sh/bockmancheung.github.io.svg?style=flat-square&label=visitors&color=006cac"
-          alt="visitor count"
-          height="20"
-        />
-      </p>
-    </section>
-
-    <Quiddle />
-  </main>
+  <HomeProfile>
+    <p>I studied mathematics at UCLA and graduated in December 2026.</p>
+    <p>
+      My goal is to become an applied mathematician and computational scientist.
+      I want to bring together advanced intelligence, scientific knowledge, and
+      human collaboration to solve environmental problems and improve human
+      welfare.
+    </p>
+  </HomeProfile>
 </Layout>
