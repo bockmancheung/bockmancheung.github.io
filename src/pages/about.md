@@ -2,11 +2,13 @@
 layout: ../layouts/AboutLayout.astro
 title: "About"
 ---
-<iframe 
-  src="/Bockman_Cheung_CV__Dec_2026_.pdf"
-  width="100%" 
-  height="800px" 
+
+[Open December 2026 CV (PDF)](/Bockman_Cheung_CV__Dec_2026_.pdf?v=2b7900d7)
+
+<iframe
+  title="Bockman Cheung — CV"
+  src="/Bockman_Cheung_CV__Dec_2026_.pdf?v=2b7900d7"
+  width="100%"
+  height="800"
   style="border: none; border-radius: 8px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);"
->
-  <p>Your browser does not support PDFs. <a href="/Bockman_Cheung_CV__Dec_2026_.pdf">Download the PDF</a> instead.</p>
-</iframe>
+></iframe>
