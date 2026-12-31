@@ -1,5 +1,4 @@
 ---
-import IconRss from "@/assets/icons/IconRss.svg";
 import { getLangFromUrl, useTranslations } from "@/i18n/utils";
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -36,15 +35,7 @@ const french = lang === "fr";
       >
     </div>
     <slot name="note" />
-    <div class="mt-6 flex items-center justify-between">
-      <a
-        href="/rss.xml"
-        class="flex items-center gap-2 text-sm hover:text-accent"
-        aria-label={t("home.rss.aria")}
-        ><IconRss width={18} height={18} class="stroke-accent" />{
-          t("home.rss.title")
-        }</a
-      >
+    <div class="mt-6 flex justify-end">
       <img
         src={`https://hits.sh/bockmancheung.github.io.svg?style=flat-square&label=${french ? "visiteurs" : "visitors"}&color=006cac`}
         alt={t("home.visitors.alt")}
